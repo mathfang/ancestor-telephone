@@ -31,7 +31,7 @@ from phoneaudio import FRAME, PHONE_RATE, Downsampler, mulaw_decode, mulaw_encod
 HERE = Path(__file__).parent
 
 # What the caller hears before the line opens. Twilio reads it aloud; '' for none.
-GREETING = 'Press any number on the keypad to begin.'
+GREETING = 'Press any number on the keypad to begin. For a list of keypad codes, visit math dot place.'
 log = logging.getLogger('telephone')
 
 
