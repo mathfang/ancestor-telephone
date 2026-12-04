@@ -18,6 +18,7 @@ import logging
 import threading
 from dataclasses import dataclass
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 import numpy as np
 from aiohttp import web, WSMsgType
@@ -28,6 +29,9 @@ from pythonosc.udp_client import SimpleUDPClient
 from phoneaudio import FRAME, PHONE_RATE, Downsampler, mulaw_decode, mulaw_encode, upsample2
 
 HERE = Path(__file__).parent
+
+# What the caller hears before the line opens. Twilio reads it aloud; '' for none.
+GREETING = 'Press any number on the keypad to begin.'
 log = logging.getLogger('telephone')
 
 
@@ -260,8 +264,9 @@ def make_app(line: Line, public_host: str | None = None, ring_s: float = 0) -> w
         else:
             host = public_host or request.headers.get('X-Forwarded-Host') or request.host
             caller = form.get('From', '')
-            twiml = ('<Response><Connect><Stream url="wss://%s/media">'
-                     '<Parameter name="from" value="%s"/></Stream></Connect><Hangup/></Response>') % (host, caller)
+            greeting = '<Say voice="Polly.Joanna">%s</Say>' % escape(GREETING) if GREETING else ''
+            twiml = ('<Response>%s<Connect><Stream url="wss://%s/media">'
+                     '<Parameter name="from" value="%s"/></Stream></Connect><Hangup/></Response>') % (greeting, host, caller)
         return web.Response(text=twiml, content_type='text/xml')
 
     async def media(request: web.Request):
