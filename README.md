@@ -28,6 +28,8 @@ caller's phone ──► Twilio ──► run.sh ──► bridge.py ──► S
 3. Twilio is pointed at the new address automatically if `.env` has your Twilio keys (`open -e .env`, values from the Twilio Console home page). Without them, run.sh prints the `…trycloudflare.com/voice` address to paste into Twilio → **Phone Numbers → your number → Voice → "A call comes in" → Webhook, HTTP POST**.
 4. Call the number. Terminal shows each call, what it heard, and what it told Sonic Pi.
 
+**For days at a time** (the Mac mini): run `bash keepalive.sh` instead of `run.sh`. It keeps the Mac awake, reopens the line by itself if the tunnel or bridge ever drops, and logs everything to `line.log`. Ctrl-C stops it.
+
 `bash run.sh --tone` plays a test tone into the call instead of Sonic Pi. `bash run.sh --no-voice` listens for keypad digits only.
 
 ## What the bridge tells Sonic Pi (OSC)

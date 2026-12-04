@@ -56,4 +56,7 @@ if ! python3 twilio_webhook.py "$URL/voice"; then
 fi
 echo
 echo "  Ready: call the number."
-wait $BRIDGE
+
+# Stay open while both halves are alive; if either drops, exit so keepalive.sh can reopen the line.
+while kill -0 $BRIDGE 2>/dev/null && kill -0 $TUNNEL 2>/dev/null; do sleep 5; done
+echo "  The $(kill -0 $BRIDGE 2>/dev/null && echo tunnel || echo bridge) stopped."
