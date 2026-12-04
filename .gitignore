@@ -1,0 +1,9 @@
+# secrets: Twilio keys stay on each Mac
+.env
+
+# made by setup.sh on each Mac
+model/
+answers/
+__pycache__/
+*.pyc
+.DS_Store

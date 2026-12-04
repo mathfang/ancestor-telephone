@@ -1,0 +1,21 @@
+# The voice lines the bridge listens for. One per line:
+#
+#   key | a way to say it ; another way ; another | keypad digit
+#
+#   key     -> sent to Sonic Pi as  /said <key>
+#   phrases -> lowercase words to listen for (a caller only has to say one of them)
+#   digit   -> optional: the same thing by pressing a key, a backup for noisy lines
+#
+# Lines starting with # are ignored. Restart run.sh after editing.
+
+family_from    | where is our family from ; where are we from ; where does our family come from ; our family from | 1
+parents_from   | where were your parents from ; where are your parents from ; your parents from | 2
+poor           | were we poor ; were you poor ; was our family poor ; did we have money | 3
+met_grandpa    | how did you meet my grandfather ; how did you meet grandpa ; meet my grandfather ; meet grandpa | 4
+mother_cried   | did your mother cry ; did your mom cry ; your mother cry ; your mom cry | 5
+believe_god    | do you believe in god ; believe in god | 6
+music_god      | is music god ; music is god | 7
+tell_me        | | 8
+desire         | | 9
+silence        | | 0
+wait           | | #
