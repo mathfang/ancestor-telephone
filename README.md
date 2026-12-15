@@ -1,53 +1,20 @@
-# WILL WE EVER MEET? — the telephone line
+WILL WE EVER MEET? 
+(606) 603-3100
+LIVE UNTIL 12/11!
 
-Someone dials your Twilio number from any phone and hears whatever Sonic Pi is playing. This folder only connects Sonic Pi to the phone. The music is yours.
+KEYPAD GUIDE (right)
 
-```
-caller's phone ──► Twilio ──► run.sh ──► bridge.py ──► Sonic Pi ──► BlackHole ──► bridge.py ──► back into the call
-```
+WILL WE EVER MEET? integrates elements of sound, time, and space to examine the Chinese-American grief of losing one’s spoken, spiritual, and cultural history through diaspora. It is built upon the un-published, original source material of ethnographic oral interviews about China City recorded by LA historian Paul Louie (1918–2009). 
 
-| file | what it does |
-|---|---|
-| `bridge.py`, `phoneaudio.py` | the phone line: Twilio audio in and out, hearing the caller, messages to Sonic Pi |
-| `telephone.rb` | the whole piece in Sonic Pi: the music, nainai's and mom's voices, and the call logic |
-| `audio/` | the voice clips `telephone.rb` plays |
-| `twilio_webhook.py`, `.env` | points your Twilio number at each run's address, so there's nothing to paste |
-| `phrases.txt` | the voice lines (and keypad digits) the bridge listens for: you write these |
-| `setup.sh`, `run.sh` | install once; open the line |
+Sontag, in “ON PHOTOGRAPHY,” argues that even the most seemingly transparent record of the past is an interpretation, shaped by the agenda of the reporter, the violence of the photographer, the narrative of the author. Louie’s interviews are no exception, and neither is this piece. Rather than pretend to remove the middle-man, WILL WE EVER MEET? lets the participant gaze at this mediation, this contact between ethnographer and storyteller. Through a live conversation with my grandmother, the participant asks their own questions, brings their own biases, and constructs their own story, until the archive uncovers the simplicity of these assumptions we bring into spaces of listening. 
 
-## Once
+The piece uses computational decay and reverb programmatically to make the voice less clear over exposure. The more questions one asks, the harder the answers are to discern. Filtered through public telecommunication infrastructure, the listener meets a sonic resistance to the cultural suppression oriental labor and magic, a resistance that is neither clear nor reducible, that screams at the listener to be let out of the one-face of a phone.
 
-1. In Terminal: `cd ~/Developer/ancestor-telephone && bash setup.sh`
-   This installs cloudflared, BlackHole (a virtual audio cable), Sonic Pi, the Python packages and the speech model. BlackHole asks for your Mac password and may need one restart before it shows up.
-2. **Send Sonic Pi into the phone.** Open **Audio MIDI Setup** (Spotlight). Click **+** → **Create Multi-Output Device**, then tick **BlackHole 2ch** and your speakers or headphones. Choose that device in System Settings → Sound → Output. Now you hear Sonic Pi and so does the caller. Keep the Mac's volume up, since the call gets what BlackHole gets.
+Inspired by John Giorno’s interactive Dial-A-Poem (1968) and Alvin Lucier’s seminal I Am Sitting in a Room (1969), this installation invites the participant into a personal process of story-making and unmaking. The voices slip into languages many descendants of the diaspora can no longer understand. But as John Cage questioned in “EXPERIMENTAL MUSIC,” when these languages disintegrate into sound, nature, performance, and life, can the soundscape better carry this impossible reconnection where words cannot?
 
-## Every time
+ How do music and sound bring us closer to the magical? And has this magic, all along, lived in the past we have chosen to forget? How can we, as Chris Kallymer taught us, listen to the world again?
 
-1. Sonic Pi open, with `run_file File.expand_path("~/Developer/ancestor-telephone/telephone.rb")` run in a buffer.
-2. In Terminal: `cd ~/Developer/ancestor-telephone && bash run.sh`
-3. Twilio is pointed at the new address automatically if `.env` has your Twilio keys (`open -e .env`, values from the Twilio Console home page). Without them, run.sh prints the `…trycloudflare.com/voice` address to paste into Twilio → **Phone Numbers → your number → Voice → "A call comes in" → Webhook, HTTP POST**.
-4. Call the number. Terminal shows each call, what it heard, and what it told Sonic Pi.
+The listener is encouraged to “perform” the voices of the respondents as instruments, as their voices decay into music, holding, reshaping, and ritualizing the stories of the interviewed. Through contact with this work, the listener becomes the performer. They learn to not communicate over word. They sit in what is sonically familiar as the mantra of their ancestors, in home, in anywhere, instrumented by the power of question, communicating through the sonic, as ‘listening’ to a person and ‘listening’ to sound collapse into one experience. One may listen wherever they go. Who is speaking, one wonders, and who will discern it?
 
-**For days at a time** (the Mac mini): run `bash keepalive.sh` instead of `run.sh`. It keeps the Mac awake, reopens the line by itself if the tunnel or bridge ever drops, and logs everything to `line.log`. Ctrl-C stops it.
+WILL WE EVER MEET? blurs the line between word and music, music and sound, fact and magic, to pose that perhaps the magic of our history is still situated in the air around us, that is, if only we are attuned enough to listen to what we do not typically.
 
-`bash run.sh --tone` plays a test tone into the call instead of Sonic Pi. `bash run.sh --no-voice` listens for keypad digits only.
-
-## What the bridge tells Sonic Pi (OSC)
-
-OSC is just short messages sent between programs on the Mac. Your code can use them or ignore them. To react to one, `sync` on its name.
-
-| message | when |
-|---|---|
-| `/osc*/call/start` | someone picked up |
-| `/osc*/said` | they said one of your voice lines or pressed its digit; the value is its key from `phrases.txt` |
-| `/osc*/unheard` | they said something that isn't in `phrases.txt`; the value is the words heard |
-| `/osc*/call/end` | they hung up |
-
-To end the call from Sonic Pi, send `/hangup` to `localhost`, port `5051`.
-In Sonic Pi, Preferences → IO: incoming OSC has to be on for the first four messages.
-
-## Notes
-
-- One caller at a time, like a pay phone. A second caller hears busy.
-- A phone line carries about 300–3400 Hz (8 kHz, mu-law): sound below or above that doesn't reach the caller.
-- `python3 tests/test_bridge.py` checks the phone side without Twilio or Sonic Pi.
